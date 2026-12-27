@@ -17,6 +17,33 @@ cython dependency, so that it can be used with PyPy. Even though there
 in no cython code, the performance is comparable to the original, and in
 many cases it\'s even better.
 
+## Installation
+
+With a virtual environment active, install the package from PyPI:
+
+```console
+python -m pip install pyrencode
+```
+
+The current source tree requires Python 3.11 or newer.
+
+## Usage
+
+Use `dumps()` to encode a value as bytes and `loads()` to decode it:
+
+```python
+from pyrencode import dumps, loads
+
+payload = {"items": [1, 2], "ready": True}
+encoded = dumps(payload)
+
+assert loads(encoded) == {b"items": (1, 2), b"ready": True}
+assert loads(encoded, decode_utf8=True) == {"items": (1, 2), "ready": True}
+```
+
+Rencode sequences decode as tuples. By default, decoded strings are bytes.
+Use `decode_utf8=True` when the encoded strings are UTF-8 text.
+
 ## Links
 
 - [Documentation]
