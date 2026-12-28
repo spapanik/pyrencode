@@ -1,5 +1,6 @@
 import pytest
 
+from pyrencode import dumps, loads
 from pyrencode.decode import Decoder
 
 
@@ -22,3 +23,19 @@ from pyrencode.decode import Decoder
 def test_value_error(encoded: bytes, error: str) -> None:
     with pytest.raises(ValueError, match=error):
         Decoder.decode(encoded)
+
+
+@pytest.mark.parametrize(
+    "encoded",
+    [
+        dumps(44),
+        dumps(200),
+        dumps(2**15),
+        dumps(2**31),
+        dumps(1.5, float_bits=32),
+        dumps(1.5, float_bits=64),
+    ],
+)
+def test_truncated_number(encoded: bytes) -> None:
+    with pytest.raises(ValueError, match="unpack"):
+        loads(encoded[:-1])
